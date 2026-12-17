@@ -1,0 +1,327 @@
+<!-- <form [formGroup]="productForm" (ngSubmit)="onSubmit()" novalidate> -->
+<!--  Name -->
+   <!-- <div>
+    <label for="name">Назва товару</label>
+    <input id="name" type="text" formControlName="name" />
+  </div>   -->
+
+  <!-- Description -->
+   <!-- <div>
+    <label for="description">Опис</label>
+    <textarea id="description" formControlName="description" maxlength="500"></textarea>
+    <div>
+      <small>{{ productForm.get('description')?.value?.length || 0 }}/500 символів</small>
+    </div>
+    @if (productForm.get('description')?.touched && productForm.get('description')?.invalid) {
+    @if (productForm.get('description')?.errors?.['maxlength']) {<small>Максимум 500 символів</small>}
+    }
+  </div>    -->
+
+  <!-- Price -->
+   <!-- <div>
+    <label for="price">Ціна</label>
+    <input id="price" type="number" formControlName="price" />
+    @if (productForm.get('price')?.touched && productForm.get('price')?.invalid) {
+    @if (productForm.get('price')?.errors?.['required']) {<small>Обов'язкове поле</small>}
+    @if (productForm.get('price')?.errors?.['min']) {<small>Мінімум 1</small>}
+    @if (productForm.get('price')?.errors?.['pattern']) {<small>Тільки числа</small>}
+    }
+  </div>   -->
+
+  <!-- Category -->
+  <!-- <div>
+    <label for="category">Категорія</label>
+    <select id="category" formControlName="category">
+      <option value="">Оберіть категорію</option>
+      @for (cat of categories; track cat) {
+      <option [value]="cat">{{ cat }}</option>
+      }
+    </select>
+    @if (productForm.get('category')?.touched && productForm.get('category')?.invalid) {
+    @if (productForm.get('category')?.errors?.['required']) {<small>Оберіть категорію</small>}
+    }
+  </div>   -->
+  <!-- In Stock -->
+   <!-- <div>
+    <label>
+      <input type="checkbox" formControlName="inStock" /> Підтверджую, що товар доступний для продажу
+    </label>
+    @if (productForm.get('inStock')?.touched && productForm.get('inStock')?.invalid) {
+    @if (productForm.get('inStock')?.errors?.['requiredTrue']) {<small>Підтвердіть наявність товару</small>}
+    }
+  </div>   -->
+
+  <!-- SKU -->
+    <!-- <div>
+    <label for="sku">SKU</label>
+    <input id="sku" type="text" formControlName="sku" />
+    @if (productForm.get('sku')?.touched && productForm.get('sku')?.invalid) {
+    @if (productForm.get('sku')?.errors?.['required']) {<small>Обов'язкове поле</small>}
+    @if (productForm.get('sku')?.errors?.['skuTaken']) {<small>Такий SKU вже зайнятий</small>}
+    }
+    @if (productForm.get('sku')?.pending) {
+    <small>Перевірка унікальності...</small>
+    }
+  </div>  -->
+
+  <!-- Tags -->
+   <!-- <div formArrayName="tags">
+    <label>Теги</label>
+
+    <button type="button">Додати тег</button>
+  </div>  -->
+
+  <!-- Attributes -->
+   <!-- <div formGroupName="attributes">
+    @if (productForm.get('category')?.value === 'electronics') {
+    <div>
+      <label for="brand">Бренд</label>
+      <input id="brand" type="text" formControlName="brand" />
+      @if (attributes.get('brand')?.touched && attributes.get('brand')?.invalid) {
+      @if (attributes.get('brand')?.errors?.['required']) {<small>Обов'язкове поле</small>}
+      }
+    </div>
+    <div>
+      <label for="warrantyMonths">Гарантія (міс.)</label>
+      <input id="warrantyMonths" type="number" formControlName="warrantyMonths" />
+      @if (attributes.get('warrantyMonths')?.touched && attributes.get('warrantyMonths')?.invalid) {
+      @if (attributes.get('warrantyMonths')?.errors?.['min']) {<small>Мінімум 0</small>}
+      }
+    </div>
+    <div>
+      <label for="powerUsage">Споживання (Вт)</label>
+      <input id="powerUsage" type="text" formControlName="powerUsage" />
+      @if (attributes.get('powerUsage')?.touched && attributes.get('powerUsage')?.invalid) {
+      @if (attributes.get('powerUsage')?.errors?.['pattern']) {<small>Тільки числа</small>}
+      }
+    </div>
+    }
+    @if (productForm.get('category')?.value === 'books') {
+    <div>
+      <label for="author">Автор</label>
+      <input id="author" type="text" formControlName="author" />
+      @if (attributes.get('author')?.touched && attributes.get('author')?.invalid) {
+      @if (attributes.get('author')?.errors?.['required']) {<small>Обов'язкове поле</small>}
+      }
+    </div>
+    <div>
+      <label for="pages">Кількість сторінок</label>
+      <input id="pages" type="number" formControlName="pages" />
+      @if (attributes.get('pages')?.touched && attributes.get('pages')?.invalid) {
+      @if (attributes.get('pages')?.errors?.['min']) {<small>Мінімум 1</small>}
+      }
+    </div>
+    <div>
+      <label for="language">Мова</label>
+      <input id="language" type="text" formControlName="language" />
+      @if (attributes.get('language')?.touched && attributes.get('language')?.invalid) {
+      @if (attributes.get('language')?.errors?.['required']) {<small>Обов'язкове поле</small>}
+      }
+    </div>
+    }
+  </div>
+
+  <button type="submit" [disabled]="productForm.invalid">Submit</button>
+</form>   -->
+
+ 
+
+<pre>
+Form valid: {{ productForm.valid }} | status: {{ productForm.status }}
+Name errors: {{ productForm.get('name')?.errors | json }}
+SKU errors: {{ productForm.get('sku')?.errors | json }}
+Tags errors: {{ tags.errors | json }}
+</pre>
+
+
+<form [formGroup]="productForm" (ngSubmit)="onSubmit()" novalidate>
+  <!--  Name -->
+  <div>
+    <label for="name">Назва товару</label>
+    <input id="name" type="text" formControlName="name" />
+
+    <!-- ДОДАНО (Задача 1 + Задача 2): вивід помилок для поля name (обов'язкове, мін. 3 символи, заборонені слова) -->
+    @if (productForm.get('name')?.touched && productForm.get('name')?.invalid) {
+      @if (productForm.get('name')?.errors?.['required']) {
+        <small>Обов'язкове поле</small>
+      }
+      @if (productForm.get('name')?.errors?.['minlength']) {
+        <small>Мінімум 3 символи</small>
+      }
+      @if (productForm.get('name')?.errors?.['forbiddenWord']) {
+        <small>
+          Слово "{{ productForm.get('name')?.errors?.['forbiddenWord']?.word }}" не можна використовувати у цьому полі вводу.
+        </small>
+      }
+    }
+  </div>
+
+  <!-- Description -->
+  <div>
+    <label for="description">Опис</label>
+    <textarea id="description" formControlName="description" maxlength="500"></textarea>
+    <div>
+      <small>{{ productForm.get('description')?.value?.length || 0 }}/500 символів</small>
+    </div>
+    @if (productForm.get('description')?.touched && productForm.get('description')?.invalid) {
+      @if (productForm.get('description')?.errors?.['maxlength']) {<small>Максимум 500 символів</small>}
+    }
+  </div>
+
+  <!-- Price -->
+  <div>
+    <label for="price">Ціна</label>
+    <input id="price" type="number" formControlName="price" />
+    @if (productForm.get('price')?.touched && productForm.get('price')?.invalid) {
+      @if (productForm.get('price')?.errors?.['required']) {<small>Обов'язкове поле</small>}
+      @if (productForm.get('price')?.errors?.['min']) {<small>Мінімум 1</small>}
+      @if (productForm.get('price')?.errors?.['pattern']) {<small>Тільки числа</small>}
+    }
+  </div>
+
+  <!-- Category -->
+  <div>
+    <label for="category">Категорія</label>
+    <select id="category" formControlName="category">
+      <option value="">Оберіть категорію</option>
+      @for (cat of categories; track cat) {
+        <option [value]="cat">{{ cat }}</option>
+      }
+    </select>
+    @if (productForm.get('category')?.touched && productForm.get('category')?.invalid) {
+      @if (productForm.get('category')?.errors?.['required']) {<small>Оберіть категорію</small>}
+    }
+  </div>
+
+  <!-- In Stock -->
+  <!-- <div>
+    <label>
+      <input type="checkbox" formControlName="inStock" /> Підтверджую, що товар доступний для продажу
+    </label>
+    @if (productForm.get('inStock')?.touched && productForm.get('inStock')?.invalid) {
+      @if (productForm.get('inStock')?.errors?.['requiredTrue']) {<small>Підтвердіть наявність товару</small>}
+    }
+  </div> -->
+
+
+<!-- In Stock -->
+<!-- In Stock -->
+<div>
+  <label>
+    <input type="checkbox" formControlName="inStock" /> Підтверджую, що товар доступний для продажу
+  </label>
+
+  @if (productForm.get('inStock')?.touched && productForm.get('inStock')?.invalid) {
+    @if (productForm.get('inStock')?.errors?.['required'] || productForm.get('inStock')?.errors?.['requiredTrue']) {
+      <small>Обов'язково поставте галочку, щоб підтвердити наявність товару.</small>
+    }
+  }
+
+
+  <!-- Тимчасовий рядок перевірки поза @if -->
+  <div>
+    <small>
+      inStock touched: {{ productForm.get('inStock')?.touched }} |
+      errors: {{ productForm.get('inStock')?.errors | json }}
+    </small>
+  </div>
+ 
+
+</div>
+
+  <!-- SKU -->
+  <div>
+    <label for="sku">SKU</label>
+    <input id="sku" type="text" formControlName="sku" />
+    @if (productForm.get('sku')?.touched && productForm.get('sku')?.invalid) {
+      @if (productForm.get('sku')?.errors?.['required']) {<small>Обов'язкове поле</small>}
+      <!-- ДОДАНО (Задача 1): помилка шаблону SKU (великі латинські літери, цифри та дефіс) -->
+      @if (productForm.get('sku')?.errors?.['pattern']) {
+        <small>Дозволені лише великі латинські літери, цифри та дефіс (наприклад, ABC-123, ITEM-01)</small>
+      }
+      @if (productForm.get('sku')?.errors?.['skuTaken']) {<small>Такий SKU вже зайнятий</small>}
+    }
+    @if (productForm.get('sku')?.pending) {
+      <small>Перевірка унікальності...</small>
+    }
+  </div>
+
+  <!-- Tags -->
+  <div formArrayName="tags">
+    <label>Теги</label>
+
+    <!-- ОНОВЛЕНО (Задача 3): прив'язано клік до addTag() -->
+    <button type="button" (click)="addTag()">Додати тег</button>
+
+    <!-- ДОДАНО (Задача 3): список полів тегів із FormArray, кнопка видалення та валідація кожного тегу -->
+    @for (tagCtrl of tags.controls; track $index) {
+      <div>
+        <input type="text" [formControlName]="$index" placeholder="Тег (мін. 2 символи)" />
+        <button type="button" (click)="removeTag($index)">Видалити</button>
+
+        @if (tagCtrl.touched && tagCtrl.invalid) {
+          @if (tagCtrl.hasError('required')) {
+            <small>Тег не може бути порожнім</small>
+          }
+          @if (tagCtrl.hasError('minlength')) {
+            <small>Мінімум 2 символи</small>
+          }
+        }
+      </div>
+    }
+  </div>
+
+  <!-- Attributes -->
+  <div formGroupName="attributes">
+    @if (productForm.get('category')?.value === 'electronics') {
+      <div>
+        <label for="brand">Бренд</label>
+        <input id="brand" type="text" formControlName="brand" />
+        @if (attributes.get('brand')?.touched && attributes.get('brand')?.invalid) {
+          @if (attributes.get('brand')?.errors?.['required']) {<small>Обов'язкове поле</small>}
+        }
+      </div>
+      <div>
+        <label for="warrantyMonths">Гарантія (міс.)</label>
+        <input id="warrantyMonths" type="number" formControlName="warrantyMonths" />
+        @if (attributes.get('warrantyMonths')?.touched && attributes.get('warrantyMonths')?.invalid) {
+          @if (attributes.get('warrantyMonths')?.errors?.['min']) {<small>Мінімум 0</small>}
+        }
+      </div>
+      <div>
+        <label for="powerUsage">Споживання (Вт)</label>
+        <input id="powerUsage" type="text" formControlName="powerUsage" />
+        @if (attributes.get('powerUsage')?.touched && attributes.get('powerUsage')?.invalid) {
+          @if (attributes.get('powerUsage')?.errors?.['pattern']) {<small>Тільки числа</small>}
+        }
+      </div>
+    }
+    @if (productForm.get('category')?.value === 'books') {
+      <div>
+        <label for="author">Автор</label>
+        <input id="author" type="text" formControlName="author" />
+        @if (attributes.get('author')?.touched && attributes.get('author')?.invalid) {
+          @if (attributes.get('author')?.errors?.['required']) {<small>Обов'язкове поле</small>}
+        }
+      </div>
+      <div>
+        <label for="pages">Кількість сторінок</label>
+        <input id="pages" type="number" formControlName="pages" />
+        @if (attributes.get('pages')?.touched && attributes.get('pages')?.invalid) {
+          @if (attributes.get('pages')?.errors?.['min']) {<small>Мінімум 1</small>}
+        }
+      </div>
+      <div>
+        <label for="language">Мова</label>
+        <input id="language" type="text" formControlName="language" />
+        @if (attributes.get('language')?.touched && attributes.get('language')?.invalid) {
+          @if (attributes.get('language')?.errors?.['required']) {<small>Обов'язкове поле</small>}
+        }
+      </div>
+    }
+  </div>
+
+  <button type="submit" [disabled]="productForm.invalid">Submit</button>
+</form>
+
+ 
